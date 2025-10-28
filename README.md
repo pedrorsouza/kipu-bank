@@ -1,85 +1,84 @@
 # 🏦 KipuBank
 
-Um contrato inteligente simples de **banco descentralizado**, desenvolvido em **Solidity**, que permite aos usuários **depositar** e ao **dono** do contrato realizar **saques controlados**.
+A simple **decentralized bank smart contract**, developed in **Solidity**, that allows users to **deposit** ETH and the **owner** to perform **controlled withdrawals**.
 
 ---
 
-## 🚀 Funcionalidades
+## 🚀 Features
 
-- **Depósito (payable)**: Qualquer conta pode enviar ETH e aumentar seu saldo.
-- **Consulta de saldo (view)**: Qualquer um pode consultar seu próprio saldo.
-- **Saque (somente dono)**: O dono do contrato pode transferir fundos de contas específicas.
-- **Erros personalizados**: Reduzem o custo de gas e tornam o código mais seguro.
-- **Eventos**: Registram todas as transações para auditoria e transparência.
+- **Deposit (payable)**: Any account can send ETH and increase its balance.  
+- **Balance query (view)**: Anyone can check their own balance.  
+- **Withdrawal (owner only)**: The contract owner can transfer funds from specific accounts.  
+- **Custom errors**: Reduce gas costs and make the code more secure.  
+- **Events**: Log all transactions for transparency and auditing.
 
 ---
 
-## 🧠 Estrutura
+## 🧠 Structure
 
-| Tipo | Exemplo no contrato |
+| Type | Example in contract |
 |------|----------------------|
-| Variável `immutable` | `owner` |
-| Variável `constant` | `MIN_DEPOSIT` |
-| Variável de armazenamento | `balances` |
+| Immutable variable | `owner` |
+| Constant variable | `MIN_DEPOSIT` |
+| Storage variable | `balances` |
 | Mapping | `mapping(address => uint256)` |
-| Eventos | `Deposit`, `Withdraw` |
-| Erros personalizados | `NotOwner`, `ZeroAmount`, `InsufficientBalance`, `BelowMinimumDeposit` |
-| Construtor | Define o dono (owner) |
+| Events | `Deposit`, `Withdraw` |
+| Custom errors | `NotOwner`, `ZeroAmount`, `InsufficientBalance`, `BelowMinimumDeposit` |
+| Constructor | Defines the owner |
 | Modifier | `onlyOwner()` |
-| Função external payable | `deposit()` |
-| Função private | `_withdraw()` |
-| Função external view | `getBalance()` |
+| External payable function | `deposit()` |
+| Private function | `_withdraw()` |
+| External view function | `getBalance()` |
 
 ---
 
-## ⚙️ Como testar no Remix
+## ⚙️ How to Test on Remix
 
-### 1. Acesse o Remix IDE
+### 1. Open Remix IDE  
 👉 [https://remix.ethereum.org](https://remix.ethereum.org)
 
-### 2. Crie o arquivo
-- No painel esquerdo, clique em **File Explorer**.
-- Crie uma nova pasta `/contracts`.
-- Dentro dela, crie o arquivo **`KipuBank.sol`**.
-- Cole o código acima.
+### 2. Create the file
+- In the left panel, click **File Explorer**.  
+- Create a new folder `/contracts`.  
+- Inside it, create a file named **`KipuBank.sol`**.  
+- Paste the contract code there.
 
 ### 3. Compile
-- Vá até a aba **Solidity Compiler** (ícone do diamante).
-- Selecione a versão **0.8.26**.
-- Clique em **Compile KipuBank.sol**.
+- Go to the **Solidity Compiler** tab (diamond icon).  
+- Select compiler version **0.8.26**.  
+- Click **Compile KipuBank.sol**.
 
-### 4. Implantar (Deploy)
-- Vá até **Deploy & Run Transactions** (ícone do Ethereum).
-- Em “Environment”, selecione:
-  - `Remix VM (para testes locais)` ou  
-  - `Injected Provider (Metamask)` para uma **testnet real** (ex: Sepolia).
-- Clique em **Deploy**.
-- Aprove a transação no Metamask, se for o caso.
+### 4. Deploy
+- Open **Deploy & Run Transactions** (Ethereum icon).  
+- In “Environment”, select:  
+  - `Remix VM (for local tests)` or  
+  - `Injected Provider (Metamask)` for a **real testnet** (e.g., Sepolia).  
+- Click **Deploy** and confirm the transaction in Metamask.
 
-### 5. Interagir
-Após o deploy:
-- Use o botão **deposit** (enviando algum valor em ETH).
-- Chame **getBalance(address)** para verificar o saldo.
-- (Somente o dono) pode usar **ownerWithdraw(address, amount)**.
-
----
-
-## 🧱 Endereço do Contrato Implantado
-
-- **Testnet:** Sepolia  
-- **Endereço:** `0x05382c51d1da2e335331ac3950f4bc1c71fe6b83`  
-- **Verificação:** [Etherscan Sepolia](https://sepolia.etherscan.io/address/0x05382c51d1da2e335331ac3950f4bc1c71fe6b83)
+### 5. Interact
+After deployment:
+- Use the **deposit** button (sending some ETH).  
+- Call **getBalance(address)** to check a balance.  
+- (Only the owner) can use **ownerWithdraw(address, amount)**.
 
 ---
 
-## 🔐 Notas de Segurança
+## 🧱 Deployed Contract
 
-- Nunca envie valores reais (mainnet) durante testes.  
-- Certifique-se de usar **testnets** como Goerli ou Sepolia.  
-- O dono tem poder de saque — portanto, use apenas com contas de teste.  
+- **Network:** Sepolia Testnet  
+- **Address:** `0x05382c51d1da2e335331ac3950f4bc1c71fe6b83`  
+- **Verified on:** [Etherscan Sepolia](https://sepolia.etherscan.io/address/0x05382c51d1da2e335331ac3950f4bc1c71fe6b83)
 
 ---
 
-## 🧩 Licença
+## 🔐 Security Notes
 
-MIT License © 2025 — Projeto educacional e de portfólio Web3.
+- Never send real funds (mainnet) during testing.  
+- Always use **testnets** such as Goerli or Sepolia.  
+- The owner has withdrawal privileges — use only with test accounts.  
+
+---
+
+## 🧩 License
+
+MIT License © 2025 — Educational and Web3 portfolio project.
